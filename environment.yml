@@ -1,0 +1,23 @@
+name: tcm-state-model
+channels:
+  - conda-forge
+  - bioconda
+  - pytorch
+  - nvidia
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - pytorch
+  - anndata
+  - scanpy
+  - h5py
+  - pyarrow
+  - openpyxl
+  - pip
+  - pip:
+      - scvi-tools
+      - decoupler
+      - scrublet

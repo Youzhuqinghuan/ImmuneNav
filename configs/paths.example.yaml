@@ -1,0 +1,16 @@
+data_root: data
+outputs_root: outputs
+cima_root: data/CIMA
+resources_root: data/resources
+
+resources:
+  progeny: data/resources/progeny_human_top500.csv
+  dorothea: data/resources/dorothea_human_ABC.csv
+  hallmark_gmt: data/resources/h.all.v2026.1.Hs.symbols.gmt
+
+runs:
+  trainprep: outputs/runs/trainprep
+  stage1_pretrain: outputs/runs/stage1_pretrain
+  stage2_matcher: outputs/runs/stage2_matcher
+  external_gse273975: outputs/runs/external_gse273975
+  external_gse174609: outputs/runs/external_gse174609
