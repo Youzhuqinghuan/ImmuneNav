@@ -17,13 +17,31 @@ DATASET_CONFIGS = {
         "external_disease": "data/GSE273975/deviation_output/gse273975_disease_state.h5ad",
         "external_ideal": "data/GSE273975/deviation_output/gse273975_ideal_state.h5ad",
         "external_observed": "data/GSE273975/deviation_output/gse273975_observed_state.h5ad",
-        "out_dir": "data/runs/external_gse273975",
+        "out_dir": "outputs/runs/external_gse273975",
     },
     "GSE174609": {
         "external_disease": "data/GSE174609/deviation_output/gse174609_disease_state.h5ad",
         "external_ideal": "data/GSE174609/deviation_output/gse174609_ideal_state.h5ad",
         "external_observed": "data/GSE174609/deviation_output/gse174609_observed_state.h5ad",
-        "out_dir": "data/runs/external_gse174609",
+        "out_dir": "outputs/runs/external_gse174609",
+    },
+    "GSE226598": {
+        "external_disease": "outputs/GSE226598/deviation_output/gse226598_disease_state.h5ad",
+        "external_ideal": "outputs/GSE226598/deviation_output/gse226598_ideal_state.h5ad",
+        "external_observed": "outputs/GSE226598/deviation_output/gse226598_observed_state.h5ad",
+        "out_dir": "outputs/runs/external_gse226598",
+    },
+    "E-GEAD-635": {
+        "external_disease": "outputs/E-GEAD-635/deviation_output/e-gead-635_disease_state.h5ad",
+        "external_ideal": "outputs/E-GEAD-635/deviation_output/e-gead-635_ideal_state.h5ad",
+        "external_observed": "outputs/E-GEAD-635/deviation_output/e-gead-635_observed_state.h5ad",
+        "out_dir": "outputs/runs/external_egead635",
+    },
+    "GSE168732": {
+        "external_disease": "outputs/GSE168732/deviation_output/gse168732_disease_state.h5ad",
+        "external_ideal": "outputs/GSE168732/deviation_output/gse168732_ideal_state.h5ad",
+        "external_observed": "outputs/GSE168732/deviation_output/gse168732_observed_state.h5ad",
+        "out_dir": "outputs/runs/external_gse168732",
     },
 }
 
@@ -191,8 +209,8 @@ def build_external_units(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", type=str, default="GSE273975", choices=sorted(DATASET_CONFIGS))
-    ap.add_argument("--feature-panel", type=str, default="data/runs/trainprep/feature_panel.json")
-    ap.add_argument("--itcm-pair-state", type=str, default="data/ITCM/itcm_preproc/itcm_pair_state.h5ad")
+    ap.add_argument("--feature-panel", type=str, default="outputs/runs/trainprep/feature_panel.json")
+    ap.add_argument("--itcm-pair-state", type=str, default="outputs/ITCM/itcm_preproc/itcm_pair_state.h5ad")
     ap.add_argument("--external-disease", type=str, default=None)
     ap.add_argument("--external-ideal", type=str, default=None)
     ap.add_argument("--external-observed", type=str, default=None)

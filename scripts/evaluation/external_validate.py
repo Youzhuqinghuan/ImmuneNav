@@ -13,20 +13,36 @@ from tcm_common import (
     evaluate_external,
     load_json,
     precompute_external_targets,
+    robust_z,
     set_seed,
 )
 
 
 DATASET_CONFIGS = {
     "GSE273975": {
-        "external_bundle": "data/runs/external_gse273975/external_bundle.npz",
-        "external_query_meta": "data/runs/external_gse273975/external_query_meta.csv",
-        "out_dir": "data/runs/external_gse273975",
+        "external_bundle": "outputs/runs/external_gse273975/external_bundle.npz",
+        "external_query_meta": "outputs/runs/external_gse273975/external_query_meta.csv",
+        "out_dir": "outputs/runs/external_gse273975",
     },
     "GSE174609": {
-        "external_bundle": "data/runs/external_gse174609/external_bundle.npz",
-        "external_query_meta": "data/runs/external_gse174609/external_query_meta.csv",
-        "out_dir": "data/runs/external_gse174609",
+        "external_bundle": "outputs/runs/external_gse174609/external_bundle.npz",
+        "external_query_meta": "outputs/runs/external_gse174609/external_query_meta.csv",
+        "out_dir": "outputs/runs/external_gse174609",
+    },
+    "GSE226598": {
+        "external_bundle": "outputs/runs/external_gse226598/external_bundle.npz",
+        "external_query_meta": "outputs/runs/external_gse226598/external_query_meta.csv",
+        "out_dir": "outputs/runs/external_gse226598",
+    },
+    "E-GEAD-635": {
+        "external_bundle": "outputs/runs/external_egead635/external_bundle.npz",
+        "external_query_meta": "outputs/runs/external_egead635/external_query_meta.csv",
+        "out_dir": "outputs/runs/external_egead635",
+    },
+    "GSE168732": {
+        "external_bundle": "outputs/runs/external_gse168732/external_bundle.npz",
+        "external_query_meta": "outputs/runs/external_gse168732/external_query_meta.csv",
+        "out_dir": "outputs/runs/external_gse168732",
     },
 }
 
@@ -133,15 +149,15 @@ def build_external_ensemble_score_fn(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", type=str, default="GSE273975", choices=sorted(DATASET_CONFIGS))
-    ap.add_argument("--train-bundle", type=str, default="data/runs/trainprep/space_bundle.npz")
-    ap.add_argument("--train-query-meta", type=str, default="data/runs/trainprep/query_meta.csv")
-    ap.add_argument("--itcm-meta", type=str, default="data/runs/trainprep/itcm_meta.csv")
+    ap.add_argument("--train-bundle", type=str, default="outputs/runs/trainprep/space_bundle.npz")
+    ap.add_argument("--train-query-meta", type=str, default="outputs/runs/trainprep/query_meta.csv")
+    ap.add_argument("--itcm-meta", type=str, default="outputs/runs/trainprep/itcm_meta.csv")
     ap.add_argument("--external-bundle", type=str, default=None)
     ap.add_argument("--external-query-meta", type=str, default=None)
-    ap.add_argument("--stage2-summary", type=str, default="data/runs/stage2_matcher/stage2_summary.json")
-    ap.add_argument("--stage2-scratch-ckpt", type=str, default="data/runs/stage2_matcher/stage2_ours_scratch_best.pt")
-    ap.add_argument("--stage2-pretrained-ckpt", type=str, default="data/runs/stage2_matcher/stage2_ours_pretrained_best.pt")
-    ap.add_argument("--feature-panel", type=str, default="data/runs/trainprep/feature_panel.json")
+    ap.add_argument("--stage2-summary", type=str, default="outputs/runs/stage2_matcher/stage2_summary.json")
+    ap.add_argument("--stage2-scratch-ckpt", type=str, default="outputs/runs/stage2_matcher/stage2_ours_scratch_best.pt")
+    ap.add_argument("--stage2-pretrained-ckpt", type=str, default="outputs/runs/stage2_matcher/stage2_ours_pretrained_best.pt")
+    ap.add_argument("--feature-panel", type=str, default="outputs/runs/trainprep/feature_panel.json")
     ap.add_argument("--out-dir", type=str, default=None)
     ap.add_argument("--fold-checkpoints-dir", type=str, default=None)
     ap.add_argument("--seed", type=int, default=42)

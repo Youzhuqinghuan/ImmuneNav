@@ -14,3 +14,6 @@ runs:
   stage2_matcher: outputs/runs/stage2_matcher
   external_gse273975: outputs/runs/external_gse273975
   external_gse174609: outputs/runs/external_gse174609
+  external_gse226598: outputs/runs/external_gse226598
+  external_egead635: outputs/runs/external_egead635
+  external_gse168732: outputs/runs/external_gse168732
